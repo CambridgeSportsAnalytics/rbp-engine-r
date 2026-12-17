@@ -4,20 +4,32 @@
 \alias{predict_psr}
 \title{Partial-sample regression at thresholds you choose.}
 \usage{
-predict_psr(y, X, theta, options = NULL)
+predict_psr(y, X, theta, options = NULL, labels = NULL)
 }
 \arguments{
 \item{y}{Numeric outcomes, length N.}
 
-\item{X}{Numeric matrix, N rows by K columns (R column-major is native).}
+\item{X}{Numeric matrix or data frame, N rows by K columns (R column-major
+is native).}
 
-\item{theta}{Circumstances vector, length K.}
+\item{theta}{Circumstances. A vector of length K gives one prediction, as
+does a single row or column. A matrix or data frame with K columns and Q
+rows gives Q predictions. When both \code{theta} and \code{X} have column names,
+\code{theta} columns are matched to \code{X} columns by name. \code{NA} marks a missing
+circumstance: \code{\link[=predict_grid]{predict_grid()}} predicts from the rest, while
+\code{\link[=predict_maxfit]{predict_maxfit()}} and \code{\link[=predict_psr]{predict_psr()}} need every value and refuse the
+call.}
 
-\item{options}{Optional \link{PredictOptions}, \link{MaxFitOptions}, or \link{GridOptions}.}
+\item{options}{Optional \link{PredictOptions}, \link{MaxFitOptions}, or \link{GridOptions}.
+Every row of a batch uses the same options.}
+
+\item{labels}{Optional names for the rows of \code{theta}, one per row. Defaults
+to the row names of \code{theta}.}
 }
 \value{
 A nested list of class \code{PredictionResults}. \code{yhat} has one prediction
-per threshold.
+per threshold. For a matrix of circumstances, a \link{BatchResults} with one
+entry per row; with several thresholds, \code{yhat} is a Q by T matrix.
 }
 \description{
 Forms a relevance-weighted forecast at the censoring thresholds you choose.

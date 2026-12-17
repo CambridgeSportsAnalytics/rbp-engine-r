@@ -4,21 +4,34 @@
 \alias{predict_grid}
 \title{Fit-weighted composite across attribute combinations.}
 \usage{
-predict_grid(y, X, theta, options = NULL)
+predict_grid(y, X, theta, options = NULL, labels = NULL)
 }
 \arguments{
 \item{y}{Numeric outcomes, length N.}
 
-\item{X}{Numeric matrix, N rows by K columns (R column-major is native).}
+\item{X}{Numeric matrix or data frame, N rows by K columns (R column-major
+is native).}
 
-\item{theta}{Circumstances vector, length K.}
+\item{theta}{Circumstances. A vector of length K gives one prediction, as
+does a single row or column. A matrix or data frame with K columns and Q
+rows gives Q predictions. When both \code{theta} and \code{X} have column names,
+\code{theta} columns are matched to \code{X} columns by name. \code{NA} marks a missing
+circumstance: \code{\link[=predict_grid]{predict_grid()}} predicts from the rest, while
+\code{\link[=predict_maxfit]{predict_maxfit()}} and \code{\link[=predict_psr]{predict_psr()}} need every value and refuse the
+call.}
 
-\item{options}{Optional \link{PredictOptions}, \link{MaxFitOptions}, or \link{GridOptions}.}
+\item{options}{Optional \link{PredictOptions}, \link{MaxFitOptions}, or \link{GridOptions}.
+Every row of a batch uses the same options.}
+
+\item{labels}{Optional names for the rows of \code{theta}, one per row. Defaults
+to the row names of \code{theta}.}
 }
 \value{
-A nested list of class \code{PredictionResults} (same field layout as
-Python \code{rbp_engine.PredictionResults}). Access fields with \code{$}, e.g.
-\code{result$yhat}, \code{result$insights$relevance}.
+For one set of circumstances, a nested list of class
+\code{PredictionResults} (same field layout as Python
+\code{rbp_engine.PredictionResults}). Access fields with \code{$}, e.g.
+\code{result$yhat}, \code{result$insights$relevance}. For a matrix of
+circumstances, a \link{BatchResults} with one entry per row.
 }
 \description{
 Evaluates combinations of predictive attributes across relevance and
@@ -29,6 +42,10 @@ Fit and Impact on Prediction.
 }
 \details{
 Recommended default path for analysis.
+
+One set of circumstances gives one prediction. A matrix or data frame of
+circumstances, one row per prediction, gives one prediction per row against
+the same \code{y} and \code{X}, without a loop (see \link{BatchResults}).
 }
 \examples{
 PredictOptions(threshold = 0.5)
@@ -43,6 +60,12 @@ if (engine_available()) {
   best <- predict_maxfit(y, X, theta)
   res <- predict_psr(y, X, theta, PredictOptions(threshold = 0.5))
   res$yhat
+
+  # One prediction per row of circumstances
+  thetas <- X[1:5, ]
+  batch <- predict_grid(y, X, thetas, GridOptions(k = 1L, max_iter = 50L))
+  batch$yhat
+  as.data.frame(batch)
 }
 
 }

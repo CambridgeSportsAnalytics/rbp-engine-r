@@ -107,7 +107,8 @@ MaxFitOptions <- function(
 #' @param max_iter Combination search budget.
 #' @param min_k Minimum number of attributes turned on in a combination.
 #'   Combinations may be larger, up to `max_k` or all attributes, until
-#'   `max_iter` is filled. Default `1`.
+#'   `max_iter` is filled. Default `1`. May be lower than the number of
+#'   required attributes, where it has no effect (math-lib 1.3.14 or later).
 #' @param max_k Maximum number of attributes turned on in a combination.
 #'   Omit it to allow every attribute. Set it equal to `min_k` for that
 #'   exact size.
@@ -122,10 +123,13 @@ MaxFitOptions <- function(
 #' @param attribute_combi Optional matrix of attribute combinations. Cannot
 #'   be combined with `required_attributes` or `attribute_groups`.
 #' @param required_attributes Length-K 0/1 mask of attributes that are on in
-#'   every generated combination. Column order matches `X`.
+#'   every generated combination. Column order matches `X`. Their impact on
+#'   fit, impact on prediction, and CCTP are `NaN` (math-lib 1.3.15 or later),
+#'   because no combination leaves them out to compare against.
 #' @param attribute_groups G by K 0/1 mask. Each row is a group of attributes
-#'   selected together. Rows must be disjoint. A row with a single 1 is
-#'   ignored. A required attribute inside a group forces the whole group.
+#'   selected together. Rows that share an attribute merge into one group. A
+#'   row with a single 1 is ignored. A required attribute inside a group makes
+#'   the whole group required. Each member carries the group's impact.
 #' @param adjust_impact_for_missing Logical; incomplete-column IOF/IOP vs a
 #'   μ+σZ include-k null (default `TRUE`). `FALSE` is the pre-adjustment /
 #'   PSR-parity baseline.

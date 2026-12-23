@@ -6,6 +6,6 @@
 | Public repo | [CambridgeSportsAnalytics/rbp-engine-r](https://github.com/CambridgeSportsAnalytics/rbp-engine-r) |
 | R package name | `rbpengine` |
 | Package version | 2.4.0 |
-| Private commit | `a2968471c23008b7b13a665f1d1ce0f1a388cd5a` |
-| Synced at (UTC) | 2026-12-17T20:23Z |
+| Private commit | `7b6a7cda83526e442c5936986bfb5c983e75715d` |
+| Synced at (UTC) | 2026-12-23T02:33Z |
 | RBP_ABI_VERSION (vendored header) | 8 |

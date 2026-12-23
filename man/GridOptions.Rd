@@ -52,7 +52,8 @@ GridOptions(
 
 \item{min_k}{Minimum number of attributes turned on in a combination.
 Combinations may be larger, up to \code{max_k} or all attributes, until
-\code{max_iter} is filled. Default \code{1}.}
+\code{max_iter} is filled. Default \code{1}. May be lower than the number of
+required attributes, where it has no effect (math-lib 1.3.14 or later).}
 
 \item{max_k}{Maximum number of attributes turned on. Omit it to allow every
 attribute. Set it equal to \code{min_k} for that exact size.}
@@ -72,10 +73,14 @@ attribute. Set it equal to \code{min_k} for that exact size.}
 be combined with \code{required_attributes} or \code{attribute_groups}.}
 
 \item{required_attributes}{Length-K 0/1 mask of attributes that are on in
-every generated combination.}
+every generated combination. Column order matches \code{X}. Their impact on
+fit, impact on prediction, and CCTP are \code{NaN} (math-lib 1.3.15 or later),
+because no combination leaves them out to compare against.}
 
 \item{attribute_groups}{G by K 0/1 mask. Each row is a group of attributes
-selected together.}
+selected together. Rows that share an attribute merge into one group. A
+row with a single 1 is ignored. A required attribute inside a group makes
+the whole group required. Each member carries the group's impact.}
 
 \item{adjust_impact_for_missing}{Logical; incomplete-column IOF/IOP vs a
 μ+σZ include-k null (default \code{TRUE}). \code{FALSE} is the pre-adjustment /

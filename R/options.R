@@ -122,14 +122,9 @@ MaxFitOptions <- function(
 #' @param retain_grid_objects Character policy string (overrides `retain_all`).
 #' @param attribute_combi Optional matrix of attribute combinations. Cannot
 #'   be combined with `required_attributes` or `attribute_groups`.
-#' @param required_attributes Length-K 0/1 mask. Column order matches `X`. At
-#'   least 1% of the combinations turn on all of these attributes together.
-#'   This is a floor, not a target: a search that already reaches 1% is
-#'   unchanged, and one that falls short is topped up to 1%. Impacts are
-#'   measured as for any other attribute. Needs math-lib 1.3.16 or later (see
-#'   `math_lib_version()`). Earlier versions turn these attributes on in every
-#'   combination, which leaves their impact on fit, impact on prediction, and
-#'   CCTP undefined (`NaN` in 1.3.15).
+#' @param required_attributes Length-K 0/1 mask. Column order matches `X`. Mark
+#'   an attribute with 1 to make sure it is part of the grid prediction. Its
+#'   impacts are measured like those of any other attribute.
 #' @param attribute_groups G by K 0/1 mask. Each row is a group of attributes
 #'   selected together. Rows that share an attribute merge into one group. A
 #'   row with a single 1 is ignored. A required attribute inside a group makes

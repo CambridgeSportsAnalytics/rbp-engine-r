@@ -72,14 +72,9 @@ attribute. Set it equal to \code{min_k} for that exact size.}
 \item{attribute_combi}{Optional matrix of attribute combinations. Cannot
 be combined with \code{required_attributes} or \code{attribute_groups}.}
 
-\item{required_attributes}{Length-K 0/1 mask. Column order matches \code{X}. At
-least 1\% of the combinations turn on all of these attributes together.
-This is a floor, not a target: a search that already reaches 1\% is
-unchanged, and one that falls short is topped up to 1\%. Impacts are
-measured as for any other attribute. Needs math-lib 1.3.16 or later (see
-\code{math_lib_version()}). Earlier versions turn these attributes on in every
-combination, which leaves their impact on fit, impact on prediction, and
-CCTP undefined (\code{NaN} in 1.3.15).}
+\item{required_attributes}{Length-K 0/1 mask. Column order matches \code{X}. Mark
+an attribute with 1 to make sure it is part of the grid prediction. Its
+impacts are measured like those of any other attribute.}
 
 \item{attribute_groups}{G by K 0/1 mask. Each row is a group of attributes
 selected together. Rows that share an attribute merge into one group. A
